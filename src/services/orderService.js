@@ -1,7 +1,7 @@
 import { callApi } from './api'
 
 // Contract: skema `Order` di kontrak 0.2.0:
-// { id, orderDate (YYYY-MM-DD), motif, color, quantity, customerCity, noteRef }.
+// { id, orderDate (YYYY-MM-DD), motif, color, quantity, customerCity }.
 // `dataSource` tidak pernah dikirim: server memakai default `real` (api-notes §2).
 
 /**

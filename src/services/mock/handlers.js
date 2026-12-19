@@ -14,13 +14,12 @@ const account = {
 
 // Seperti server: motif dan asal dirapikan (trim, spasi ganda dibuang, Title Case).
 const clean = (text) => titleCase(String(text).trim().replace(/\s+/g, ' ').toLowerCase())
-const toRow = ({ orderDate, motif, color, quantity, customerCity, noteRef }) => ({
+const toRow = ({ orderDate, motif, color, quantity, customerCity }) => ({
   orderDate,
   motif: clean(motif),
   color: color?.trim() || null,
   quantity: Number(quantity),
   customerCity: clean(customerCity),
-  noteRef: noteRef?.trim() || null,
   dataSource: 'dummy',
 })
 
@@ -53,7 +52,7 @@ function filterOrders({ q = '', motif = '', customerCity = '', from = '', to = '
   const city = customerCity && clean(customerCity)
   return orders.filter(
     (order) =>
-      (!text || [order.motif, order.color, order.customerCity, order.noteRef].some((v) => v?.toLowerCase().includes(text))) &&
+      (!text || [order.motif, order.color, order.customerCity].some((v) => v?.toLowerCase().includes(text))) &&
       (!motif || order.motif === clean(motif)) &&
       (!city || order.customerCity === city) &&
       (!from || order.orderDate >= from) &&
@@ -121,7 +120,6 @@ function buildDashboard(params) {
     cards: {
       totalQuantity: total(list),
       totalOrderLines: list.length,
-      totalNotes: new Set(list.map((order) => order.noteRef ?? order.id)).size,
       topMotif: topMotifs[0] ?? null,
       topCity: customerCities[0] ?? null,
     },
@@ -234,7 +232,7 @@ function buildSummary({ from, to }) {
     change > 0.05 && `Siapkan stok ${motif.motif} lebih banyak untuk ${formatPeriod(next.nextPeriod)}: perkiraan ${range}.`,
     change < -0.05 && `Permintaan ${motif.motif} diperkirakan turun (${range}). Tahan produksi baru dan habiskan stok yang ada dulu.`,
     city.share >= 0.5 && `Sebagian besar pesanan dari ${city.customerCity} (${formatPercent(city.share)}). Prioritaskan promosi dan pengiriman ke ${city.customerCity}.`,
-    !facts.forecasts.length && 'Catat setiap nota di aplikasi secara rutin supaya prediksi bisa dibuat.',
+    !facts.forecasts.length && 'Catat setiap pesanan di aplikasi secara rutin supaya prediksi bisa dibuat.',
   ].filter(Boolean)
 
   const text =
@@ -253,10 +251,9 @@ const COLUMNS = {
   warna: 'color',
   jumlah: 'quantity',
   asal_pelanggan: 'customerCity',
-  no_nota: 'noteRef',
 }
 const REQUIRED = ['tanggal', 'motif', 'jumlah', 'asal_pelanggan']
-const TEMPLATE = 'tanggal,motif,warna,jumlah,asal_pelanggan,no_nota\n2026-06-08,Ondel,Oren Gold,100,Jakarta,N-20260608-01\n'
+const TEMPLATE = 'tanggal,motif,warna,jumlah,asal_pelanggan\n2026-06-08,Ondel,Oren Gold,100,Jakarta\n'
 
 /** Purpose: membaca file CSV impor di mode dev. Contract: api-notes §3. */
 function parseCsv(text) {

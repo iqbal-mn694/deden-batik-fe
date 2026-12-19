@@ -9,7 +9,7 @@ import { getErrorMessage } from '@/services/errors'
 import { getImportTemplate, importOrders } from '@/services/orderService'
 import { validateImportFile } from '@/utils/validators'
 
-const COLUMNS = 'Judul kolom: tanggal, motif, jumlah, asal_pelanggan (warna dan no_nota boleh ditambahkan).'
+const COLUMNS = 'Judul kolom: tanggal, motif, jumlah, asal_pelanggan (warna boleh ditambahkan).'
 const HINT = USE_MOCK
   ? `Mode dev hanya membaca CSV, maksimal 2 MB. ${COLUMNS}`
   : `Format CSV atau Excel (.xlsx), maksimal 2 MB. ${COLUMNS}`
