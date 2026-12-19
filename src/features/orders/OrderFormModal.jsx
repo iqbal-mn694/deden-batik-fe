@@ -47,8 +47,8 @@ function OrderForm({ order, motifs, cities, onClose, onSaved }) {
 
     setSaving(true)
     try {
-      // PUT mengganti seluruh pesanan, jadi warna dan nomor nota dikirim kembali.
-      if (order) await updateOrder({ ...payload, id: order.id, color: order.color ?? null, noteRef: order.noteRef ?? null })
+      // PUT mengganti seluruh pesanan, jadi warna dikirim kembali.
+      if (order) await updateOrder({ ...payload, id: order.id, color: order.color ?? null })
       else await createOrder(payload)
       toast.success(order ? 'Pesanan berhasil diubah.' : 'Pesanan berhasil ditambahkan.')
       onSaved()

@@ -70,12 +70,7 @@ export default function DashboardPage() {
                 icon={Package}
                 label="Total pesanan"
                 value={`${formatNumber(cards.totalQuantity)} potong`}
-                detail={
-                  // Back-end tidak lagi menyimpan nomor nota; jumlah nota hanya tampil bila dikirim.
-                  Number.isFinite(cards.totalNotes)
-                    ? `${formatNumber(cards.totalOrderLines)} baris · ${formatNumber(cards.totalNotes)} nota`
-                    : `${formatNumber(cards.totalOrderLines)} baris pesanan`
-                }
+                detail={`${formatNumber(cards.totalOrderLines)} baris pesanan`}
               />
               <StatCard
                 index={1}
