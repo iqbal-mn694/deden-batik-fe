@@ -6,6 +6,19 @@ import { createSummary } from '@/services/dashboardService'
 import { getErrorMessage } from '@/services/errors'
 
 /**
+ * Purpose: catatan di bawah ringkasan yang tidak ditulis asisten AI: kenapa, dan apa yang bisa dilakukan.
+ * Angka di ringkasan ini tetap dari data yang sama; hanya kalimatnya disusun dari pola tetap.
+ * Contract: skema `Summary` (`source`, `fallbackReason`); api-notes §6.
+ */
+function fallbackNote({ source, fallbackReason }) {
+  if (source !== 'template' || fallbackReason === 'NO_DATA') return ''
+  if (fallbackReason === 'GEMINI_QUOTA_EXCEEDED') {
+    return 'Kuota asisten AI sedang habis, jadi ringkasan ini disusun langsung dari angka dashboard. Angkanya tetap sama. Coba lagi nanti untuk versi asisten AI.'
+  }
+  return 'Asisten AI belum merespons, jadi ringkasan ini disusun langsung dari angka dashboard. Angkanya tetap sama. Klik "Buat ringkasan" lagi untuk versi asisten AI.'
+}
+
+/**
  * Purpose: ringkasan insight untuk periode yang sedang tampil di dashboard (`from` dan `to` wajib).
  * Gunakan `key` yang berubah saat periode berubah agar hasil lama dibuang.
  * Contract: openapi `POST /summary`, skema `Summary`; api-notes §6.
@@ -45,13 +58,14 @@ export default function SummaryCard({ period }) {
       {status === 'success' && (
         <div className="mt-4 space-y-4">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="rounded-full bg-glacier-100 px-3 py-1 font-medium text-waters-800">dibuat otomatis</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-glacier-100 px-3 py-1 font-medium text-waters-800">
+              {result.source === 'gemini' && <Sparkles aria-hidden className="size-3.5" />}
+              {result.source === 'gemini' ? 'Dibuat asisten AI' : 'Disusun dari angka dashboard'}
+            </span>
             <span className="text-muted">Periode {result.period.label}</span>
           </div>
           <p className="leading-relaxed">{result.text}</p>
-          {result.source === 'template' && (
-            <p className="text-xs font-medium text-waters-700">Ringkasan cadangan: dibuat dari template, bukan model generatif.</p>
-          )}
+          {fallbackNote(result) && <p className="text-xs text-muted">{fallbackNote(result)}</p>}
           {result.recommendations.length > 0 && (
             <div>
               <h3 className="text-lg font-semibold">Rekomendasi</h3>
