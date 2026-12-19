@@ -8,11 +8,8 @@ import { getForecast } from '@/services/dashboardService'
 import { formatPeriod } from '@/utils/period'
 import ForecastChart from './ForecastChart'
 
-// Contract: openapi `GET /forecast`. Horizon tidak dikirim: server memakai bawaannya (3 bulan / 4 minggu).
-const GRANULARITY = {
-  month: { label: 'Bulanan', unit: 'bulan' },
-  week: { label: 'Mingguan', unit: 'minggu' },
-}
+// Contract: openapi `GET /forecast`. Prediksi bulanan 3 bulan ke depan dengan 12 titik historis.
+const FORECAST_QUERY = { granularity: 'month', horizon: 3, historyPoints: 12 }
 
 const notice = (title, hint) => (
   <DataState state={{ data: true }} isEmpty={() => true} empty={{ title, hint }}>
@@ -25,7 +22,7 @@ const notice = (title, hint) => (
  * Contract: openapi skema `ForecastSeries`; api-notes §5 (Tampilan FE per status).
  */
 function SeriesView({ series, result }) {
-  const unit = GRANULARITY[result.granularity].unit
+  const unit = 'bulan'
   if (series.status === 'insufficient_data') {
     return notice(
       `Data belum cukup (minimal ${series.minPointsRequired} ${unit})`,
@@ -48,16 +45,17 @@ function SeriesView({ series, result }) {
 }
 
 /**
- * Purpose: bagian prediksi dengan pilihan periode dan motif.
+ * Purpose: bagian prediksi bulanan dengan pilihan motif.
  * Contract: openapi `GET /forecast`; api-notes §5.
  */
 export default function ForecastSection() {
-  const [granularity, setGranularity] = useState('month')
   const [seriesId, setSeriesId] = useState('total')
 
-  const forecast = useAsync(() => getForecast({ granularity }), [granularity])
-  // "Semua motif" (total) ditaruh paling atas di pilihan.
-  const allSeries = [...(forecast.data?.series ?? [])].sort((a, b) => (b.type === 'total') - (a.type === 'total'))
+  const forecast = useAsync(() => getForecast(FORECAST_QUERY), [])
+  // "Semua motif" (total) ditaruh paling atas di pilihan; "Lainnya" tidak ditampilkan.
+  const allSeries = [...(forecast.data?.series ?? [])]
+    .filter(({ type }) => type === 'total' || type === 'motif')
+    .sort((a, b) => (b.type === 'total') - (a.type === 'total'))
   const selected = allSeries.find((item) => item.seriesId === seriesId) ?? allSeries[0]
 
   return (
@@ -67,14 +65,7 @@ export default function ForecastSection() {
           <h2 className="text-2xl font-semibold">Prediksi jumlah pesanan</h2>
           <p className="mt-1 text-sm text-muted">Perkiraan, bukan kepastian. Gunakan sebagai bahan pertimbangan.</p>
         </div>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="Periode" name="forecast-granularity" as="select" value={granularity} onChange={(event) => setGranularity(event.target.value)}>
-            {Object.entries(GRANULARITY).map(([value, { label }]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </Field>
+        <div className="grid gap-3">
           <Field label="Motif" name="forecast-motif" as="select" value={selected?.seriesId ?? ''} onChange={(event) => setSeriesId(event.target.value)}>
             {allSeries.map(({ seriesId: id, label, type }) => (
               <option key={id} value={id}>

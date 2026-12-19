@@ -3,6 +3,9 @@ dist
 .env.local
 .env.*.local
 cadangan
+.env
+
+
 # Berisi password akun uji mode dev; contoh isinya ada di .env.example.
 .env.development
 # Catatan internal dan berkas lokal, tidak ikut diunggah.

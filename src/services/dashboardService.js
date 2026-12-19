@@ -20,7 +20,7 @@ export async function getDashboard(period) {
   return {
     period: data.period,
     isEmpty: data.isEmpty,
-    hasDummy: meta.dataSourceMix.dummy > 0,
+    hasDummy: (meta?.dataSourceMix?.dummy ?? 0) > 0,
     cards: data.cards,
     motifs: data.topMotifs.map((item) => toBar(item.motif, item)),
     regions: data.customerCities.map((item) => toBar(item.customerCity, item)),
