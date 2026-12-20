@@ -7,6 +7,8 @@ Website admin untuk Galeri Batik Tasik Deden: kelola data pesanan (form dan impo
 
 Front-end hanya memanggil back-end. Back-end yang memanggil layanan AI (prediksi LSTM dan ringkasan Gemini), jadi API key AI tidak pernah sampai ke browser.
 
+Panduan pemakaian untuk admin (login, pesanan, impor, dashboard, prediksi, ringkasan): [docs/panduan-penggunaan.md](docs/panduan-penggunaan.md).
+
 ## Stack
 
 React 19, Vite, Tailwind CSS 4, React Router, Axios, Recharts, Motion/GSAP.
