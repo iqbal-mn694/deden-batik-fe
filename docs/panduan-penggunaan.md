@@ -10,8 +10,8 @@ Website: <https://deden-batik-fe.vercel.app>. Bisa dibuka dari browser laptop at
 
 ![Halaman login](panduan/01-login.png)
 
-1. Buka website, isi **Username** dan **Password**, lalu tekan **Masuk**.
-2. Jika username atau password salah, muncul pesan "Username atau password salah." Periksa lagi lalu coba ulang.
+1. Buka website, isi **Nama pengguna** dan **Kata sandi**, lalu tekan **Masuk**.
+2. Jika nama pengguna atau kata sandi salah, muncul pesan "Username atau password salah." Periksa lagi lalu coba ulang.
 3. Saat pertama kali memakai password sementara, website meminta Anda membuat password baru sebelum lanjut.
 4. Untuk mengganti password kapan saja, pilih **Ganti password** di kanan atas. Untuk keluar, pilih **Keluar**.
 
