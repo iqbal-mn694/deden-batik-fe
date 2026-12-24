@@ -38,7 +38,7 @@ export default function TrendChart({ data }) {
         <ResponsiveContainer width="100%" height={CHART_HEIGHT}>
           <AreaChart data={visible} margin={MARK_MARGIN}>
             <CartesianGrid vertical={false} stroke={CHART_COLORS.grid} />
-            <XAxis dataKey="period" scale="band" tick={AXIS_TICK} tickFormatter={formatMonth} interval={0} />
+            <XAxis dataKey="period" scale="band" tick={AXIS_TICK} tickFormatter={formatMonth} interval="preserveEnd" minTickGap={12} />
             <YAxis width={44} padding={MARK_PADDING} tick={AXIS_TICK} tickFormatter={formatNumber} />
             <Tooltip labelFormatter={periodLabel} formatter={(value) => [`${formatNumber(value)} potong`, 'Jumlah pesanan']} />
             {chartMarks(visible, 'total')}

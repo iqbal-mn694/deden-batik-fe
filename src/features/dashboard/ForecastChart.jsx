@@ -84,7 +84,7 @@ export default function ForecastChart({ actual, forecast }) {
         <ResponsiveContainer width="100%" height={CHART_HEIGHT}>
           <ComposedChart data={data} margin={MARK_MARGIN}>
             <CartesianGrid vertical={false} stroke={CHART_COLORS.grid} />
-            <XAxis dataKey="period" scale="band" tick={AXIS_TICK} tickFormatter={formatPeriod} interval={isWeekly ? 'preserveEnd' : 0} minTickGap={12} />
+            <XAxis dataKey="period" scale="band" tick={AXIS_TICK} tickFormatter={formatPeriod} interval="preserveEnd" minTickGap={12} />
             <YAxis width={44} padding={MARK_PADDING} tick={AXIS_TICK} tickFormatter={formatNumber} />
             <Tooltip content={<PointTooltip />} />
             {chartMarks(data, 'actual')}
@@ -94,7 +94,8 @@ export default function ForecastChart({ actual, forecast }) {
                 x={last.period}
                 stroke={CHART_COLORS.text}
                 strokeDasharray="4 4"
-                label={{ value: 'Sekarang → Prediksi', position: 'insideTopRight', fontSize: 11, fill: CHART_COLORS.text }}
+                // Label di kanan garis (wilayah prediksi) supaya tidak menabrak tulisan "Paling ramai" di layar HP.
+                label={{ value: 'Prediksi →', position: 'insideTopLeft', fontSize: 11, fill: CHART_COLORS.text }}
               />
             )}
             <Line dataKey="actual" name="Historis" stroke={CHART_COLORS.primary} strokeWidth={2} dot={{ r: 3, fill: CHART_COLORS.primary }} />
