@@ -1,8 +1,11 @@
 import { useEffect, useId, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 
 /**
  * Purpose: dialog native. Isi hanya dirender saat terbuka, sehingga form selalu mulai dari kondisi bersih.
+ * Dialog dipasang langsung di <body> lewat portal, supaya aturan jarak antar-elemen induk (mis. `space-y-*`)
+ * tidak menimpa `margin: auto` yang menaruh dialog di tengah layar.
  * Contract: tidak diatur kontrak (khusus tampilan).
  */
 export default function Modal({ open, onClose, title, children }) {
@@ -15,7 +18,7 @@ export default function Modal({ open, onClose, title, children }) {
     if (!open && dialog.open) dialog.close()
   }, [open])
 
-  return (
+  return createPortal(
     <dialog
       ref={dialogRef}
       className="modal"
@@ -41,6 +44,7 @@ export default function Modal({ open, onClose, title, children }) {
           {children}
         </div>
       )}
-    </dialog>
+    </dialog>,
+    document.body
   )
 }
